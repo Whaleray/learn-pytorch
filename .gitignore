@@ -1,0 +1,14 @@
+.idea/
+.vscode/
+.venv/
+__pycache__/
+*.py[cod]
+.env
+.ipynb_checkpoints/
+/data/
+/dataset/
+/hymenoptera_data/
+/logs/
+/logs_maxpool/
+/logs_relu/
+events.out.tfevents.*

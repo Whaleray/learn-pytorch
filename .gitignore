@@ -11,4 +11,7 @@ __pycache__/
 /logs/
 /logs_maxpool/
 /logs_relu/
+/logs_seq/
+/logs_train/
 events.out.tfevents.*
+*.pth

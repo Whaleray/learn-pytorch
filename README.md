@@ -1,33 +1,40 @@
 # PyTorch 学习记录
 
-**已完成小土堆 PyTorch 入门教程。**
+从读取图像和准备数据开始，搭建 CIFAR-10 分类模型，练习训练、评估和单张图片推理。
 
-从数据加载和图像变换开始，练习了搭建分类网络、训练和评估模型、保存和加载模型，以及用训练好的模型做单张图片分类。
+> **学习进度**　已完成小土堆 PyTorch 入门教程。
 
-| 主题 | 练习 |
-| --- | --- |
-| Dataset、DataLoader | `read_data.py`、`dataset_transform.py`、`dataloader.py` |
-| 图像变换 | `transform.py`、`useful_transform.py` |
-| 模块、卷积、池化、激活函数 | `nn_module.py`、`nn_conv.py`、`nn.conv2d.py`、`nn.maxpool.py`、`nn.relu.py` |
-| 线性层与网络搭建 | `nn.linear.py`、`nn.seq.py`、`model.py` |
-| 损失函数、反向传播与优化 | `nn.loss.py`、`nn.loss.network.py`、`nn.optim.py` |
-| 预训练模型与保存、加载 | `model_pretrained.py`、`model_save.py`、`model_load.py` |
-| CIFAR-10 训练和评估 | `train.py`（CPU）、`train_gpu_1.py`（CUDA） |
-| 单张图片分类 | `test.py` |
-| TensorBoard | `test_tb.py`，以及各实验脚本里的 `SummaryWriter` |
+## 快速开始
 
-## 运行
-
-在仓库根目录运行。环境使用兼容版本的 Python、PyTorch 和 torchvision，图像与日志实验还用到 Pillow、NumPy 和 TensorBoard。
+在装有 PyTorch 的 Python 环境中，从仓库根目录运行模型示例。
 
 ```powershell
-python nn_module.py
-python nn_conv.py
+python model.py
 ```
 
-- `dataset_transform.py` 将 CIFAR-10 下载到 `dataset/`，可先运行它，再运行 `dataloader.py`。
-- `nn.conv2d.py` 和 `nn.maxpool.py` 使用 `data/` 下的 CIFAR-10，并启用下载。`nn.relu.py` 还会导入 `transform.py`，需要后者使用的本地图片。
-- `read_data.py`、`test_tb.py`、`transform.py` 和 `useful_transform.py` 需要脚本中指定的蚂蚁或蜜蜂图片。可从原项目复制图片到对应位置，或在本地调整脚本的图片路径。
-- 例如运行 `python nn.conv2d.py` 后，可用 `tensorboard --logdir logs` 查看卷积实验的日志。
-- 完整训练练习运行 `python train.py`。有 CUDA 环境时可运行 `python train_gpu_1.py`。训练日志可用 `tensorboard --logdir logs_train` 查看。
-- 加载模型前，先运行 `model_save.py` 生成本地权重。`test.py` 使用 `imgs/dog.png` 和 GPU 训练保存的 `tudui.0.pth`，需要在本地准备图片和权重。
+终端会显示 `torch.Size([64, 10])`，即模型为 64 张输入图像分别输出 10 个类别分数。数据和图像练习还会用到 torchvision、Pillow、NumPy 和 TensorBoard。
+
+## 练习索引
+
+| 主题 | 脚本 |
+| --- | --- |
+| 数据读取与分批 | [自定义数据集](read_data.py) · [加载 CIFAR-10](dataset_transform.py) · [DataLoader](dataloader.py) |
+| 图像变换 | [张量转换](transform.py) · [归一化、缩放和裁剪](useful_transform.py) |
+| 网络层 | [模块](nn_module.py) · [卷积运算](nn_conv.py) · [卷积层](nn.conv2d.py) · [池化](nn.maxpool.py) · [激活函数](nn.relu.py) · [线性层](nn.linear.py) |
+| 分类网络 | [用 Sequential 搭建网络](nn.seq.py) · [CIFAR-10 模型](model.py) |
+| 损失与优化 | [损失函数](nn.loss.py) · [反向传播](nn.loss.network.py) · [优化器](nn.optim.py) |
+| 模型复用 | [预训练模型](model_pretrained.py) · [保存模型](model_save.py) · [加载模型](model_load.py) |
+| 训练、评估和推理 | [CPU 训练](train.py) · [CUDA 训练](train_gpu_1.py) · [单张图片分类](test.py) |
+| 训练可视化 | [TensorBoard 基础](test_tb.py) · 各练习脚本中的 `SummaryWriter` |
+
+## 运行训练与推理
+
+- 从仓库根目录运行 `python train.py`。有 CUDA 环境时，可以运行 `python train_gpu_1.py` 使用 GPU 训练。
+- 用 `tensorboard --logdir logs_train` 查看训练损失和测试准确率。卷积练习的日志可用 `tensorboard --logdir logs` 查看。
+- 保存与加载练习按 `model_save.py`、`model_load.py` 的顺序运行。单张图片分类脚本需要在本地准备 `imgs/dog.png` 和 GPU 训练生成的 `tudui.0.pth`。
+
+## 准备练习数据
+
+- 先运行 `dataset_transform.py` 下载 CIFAR-10 到 `dataset/`，再运行 `dataloader.py`。
+- `nn.conv2d.py` 和 `nn.maxpool.py` 会自动下载 CIFAR-10 到 `data/`。`nn.relu.py` 会读取该目录下已有的数据，并导入 `transform.py`。
+- `read_data.py`、`test_tb.py`、`transform.py` 和 `useful_transform.py` 使用本地蚂蚁或蜜蜂图片。可把图片放到脚本指定的位置，或调整本地图片路径。

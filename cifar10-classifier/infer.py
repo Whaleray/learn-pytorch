@@ -13,7 +13,11 @@ ROOT = Path(__file__).resolve().parent
 
 
 def load_model(weights_path: Path, mode: str, device: torch.device):
-    checkpoint = torch.load(weights_path, map_location=device, weights_only=False)
+    try:
+        checkpoint = torch.load(weights_path, map_location=device, weights_only=True)
+    except Exception:
+        # shortcut: legacy baseline checkpoints may store full pickled nn.Module; remove fallback once re-exported as state_dict.
+        checkpoint = torch.load(weights_path, map_location=device, weights_only=False)
     if isinstance(checkpoint, dict) and "state_dict" in checkpoint:
         detected_mode = checkpoint.get("mode", mode)
         net = Cifar10CNN() if detected_mode == "enhanced" else Tudui()
